@@ -1,54 +1,18 @@
-"""Wi-Fi Dies, One Sentence: The Funny Backup Plan — make.fun entry."""
+"""Print and save the one-sentence Wi-Fi backup plan entry."""
 
 import os
-import re
-import sys
 from pathlib import Path
 
-ENTRY_LINE = (
-    "When Wi-Fi dies, I finally introduce myself to the roommate eating my yogurt."
-)
-URL_PATTERN = re.compile(r"(?:https?://|www\.)", re.IGNORECASE)
-WORD_TOKEN_PATTERN = re.compile(r"\w+")
+BACKUP_PLAN = "I bang on the wall until my unsuspecting neighbor finally reboots my internet."
 
 
-def validate_entry(line: str) -> str:
-    """Validate single-line format, length, URL exclusion, and word count."""
-    if not line or line != line.strip():
-        raise ValueError("Entry must not be empty or have leading/trailing whitespace.")
-    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
-        raise ValueError("Entry must be a single line without control characters.")
-    if "  " in line:
-        raise ValueError("Entry must not contain consecutive spaces.")
-    if len(line) > 140:
-        raise ValueError(f"Entry exceeds 140 characters ({len(line)}).")
-    if URL_PATTERN.search(line):
-        raise ValueError("Entry must not contain URLs.")
-    word_count = len(line.split())
-    if not (12 <= word_count <= 14):
-        raise ValueError(f"Entry must be 12-14 words (got {word_count}).")
-    token_count = len(WORD_TOKEN_PATTERN.findall(line))
-    if not (12 <= token_count <= 14):
-        raise ValueError(f"Entry must be 12-14 word tokens (got {token_count}).")
-    return line
-
-
-def resolve_output_dir() -> Path:
-    """Return MAKEFUN_OUTPUT_DIR if set and non-empty, otherwise /output."""
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
-    return Path(env_dir) if env_dir else Path("/output")
-
-
-def main() -> int:
-    line = validate_entry(ENTRY_LINE)
-    out_dir = resolve_output_dir()
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / "entry.txt"
-    with out_file.open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write(line + "\n")
-    print(line)
-    return 0
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    entry_path.write_text(BACKUP_PLAN + "\n", encoding="utf-8")
+    print(BACKUP_PLAN)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

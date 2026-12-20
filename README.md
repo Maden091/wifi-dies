@@ -1,34 +1,15 @@
-[![make.fun · u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
-[![rank](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Maden091/wifi-dies/rank.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
-[![reward](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Maden091/wifi-dies/reward.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
+# Wi-Fi Dies — Backup Plan (v2)
 
-# Wi-Fi Dies, One Sentence: The Funny Backup Plan
-
-Entry for the make.fun bounty `u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8`.
-
-## Entry
-
-> When Wi-Fi dies, I finally introduce myself to the roommate eating my yogurt.
-
-- **Word count**: 13 words (whitespace-split), 14 tokens (`\w+` regex, since `Wi-Fi` splits on `-`).
-- **Character count**: 77 characters (limit: 140).
-- **Format**: single line, no URLs, no leading/trailing whitespace.
+A one-sentence funny backup plan for when the Wi-Fi drops.
 
 ## Run
 
 ```bash
-python3 -P -s main.py
+python3 main.py
 ```
 
-The script validates the sentence, prints it as a single line to `stdout`, and writes `entry.txt` to `$MAKEFUN_OUTPUT_DIR` when set (otherwise `/output`), creating the directory if needed.
+Writes `entry.txt` into `$MAKEFUN_OUTPUT_DIR` (defaults to `/output` when unset or empty) and prints the sentence to stdout.
 
-## Verify from Another Directory
+## Entry
 
-```bash
-cd /tmp
-MAKEFUN_OUTPUT_DIR=/tmp/wifi-dies-out python3 -P -s /path/to/wifi-dies-01/main.py
-```
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+> I bang on the wall until my unsuspecting neighbor finally reboots my internet.
