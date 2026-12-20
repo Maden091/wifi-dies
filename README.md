@@ -1,19 +1,26 @@
-[![make.fun · u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
-[![rank](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Maden091/wifi-dies/rank.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
-[![reward](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Maden091/wifi-dies/reward.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
+# wifi-dies
 
-# Wi-Fi Dies, One Sentence: The Funny Backup Plan
+One-sentence backup plan entry for the **Wi-Fi Dies** bounty on [make.fun](https://make.fun/).
 
-A minimal Python submission for the make.fun bounty **Wi-Fi Dies, One Sentence: The Funny Backup Plan** (`u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8`).
+## Entry
 
-## Behavior
+> I gently cup the router like a fainting pigeon and hum hold music.
 
-Running `main.py` prints the one-sentence backup plan to stdout and writes the exact same line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to `/output/entry.txt` if `MAKEFUN_OUTPUT_DIR` is unset).
+Word count: **13 words** (within the required 12–14 word limit, single line).
+
+## Output Contract
+
+Running `main.py`:
+
+1. Validates that the entry is a single line with 12 to 14 words.
+2. Writes the exact line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (defaults to `/output/entry.txt`, creating the directory if needed).
+3. Prints the exact same line to `stdout`.
 
 ## Usage
 
 ```bash
 MAKEFUN_OUTPUT_DIR=/tmp/wifi-dies-out python3 main.py
+cat /tmp/wifi-dies-out/entry.txt
 ```
 
 ## License

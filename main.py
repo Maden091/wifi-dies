@@ -1,32 +1,40 @@
-"""Entrypoint for the 'Wi-Fi Dies, One Sentence: The Funny Backup Plan' bounty."""
+"""Print and save the one-sentence Wi-Fi outage backup plan entry."""
 
 import os
 from pathlib import Path
 
-BACKUP_PLAN = "I tape my phone to the ceiling fan to churn fresh Wi-Fi bars."
+BACKUP_PLAN = "I gently cup the router like a fainting pigeon and hum hold music."
+MIN_WORDS = 12
+MAX_WORDS = 14
 
 
-def validate_line(line: str) -> None:
-    """Verify the entry is one single sentence of 12-14 words."""
-    if "\n" in line or not line.strip():
-        raise ValueError("Entry must be a single non-empty line.")
-    words = line.split()
-    if not (12 <= len(words) <= 14):
-        raise ValueError(f"Expected 12-14 words, got {len(words)}.")
-    if not line.endswith(".") or line.count(".") != 1:
-        raise ValueError("Entry must be exactly one sentence ending with a period.")
+def validate_entry(text: str) -> str:
+    """Validate that the entry is one clean sentence of 12 to 14 words."""
+    line = text.strip()
+    if not line:
+        raise ValueError("Entry must not be empty.")
+    if "\n" in line or "\r" in line or "\t" in line:
+        raise ValueError("Entry must be a single line without control whitespace.")
+    if "  " in line:
+        raise ValueError("Entry must not contain repeated spaces.")
+    if line[-1] not in ".!?":
+        raise ValueError("Entry must end with sentence punctuation.")
+    word_count = len(line.split(" "))
+    if not (MIN_WORDS <= word_count <= MAX_WORDS):
+        raise ValueError(
+            f"Entry must be between {MIN_WORDS} and {MAX_WORDS} words, got {word_count}."
+        )
+    return line
 
 
 def resolve_output_dir() -> Path:
-    """Resolve $MAKEFUN_OUTPUT_DIR, falling back to /output when unset or blank."""
-    raw = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
-    return Path(raw) if raw else Path("/output")
+    """Return MAKEFUN_OUTPUT_DIR when non-empty, otherwise /output."""
+    target = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    return Path(target) if target else Path("/output")
 
 
-def write_entry(line: str) -> Path:
-    """Write the single-line entry to $MAKEFUN_OUTPUT_DIR/entry.txt (or /output)."""
-    validate_line(line)
-    output_dir = resolve_output_dir()
+def write_entry(output_dir: Path, line: str) -> Path:
+    """Write the validated single-line entry to entry.txt in output_dir."""
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
     entry_path.write_text(f"{line}\n", encoding="utf-8")
@@ -34,8 +42,9 @@ def write_entry(line: str) -> Path:
 
 
 def main() -> None:
-    write_entry(BACKUP_PLAN)
-    print(BACKUP_PLAN)
+    line = validate_entry(BACKUP_PLAN)
+    write_entry(resolve_output_dir(), line)
+    print(line)
 
 
 if __name__ == "__main__":
